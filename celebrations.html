@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Celebrations Event Management</title>
+  <style>
+    :root {
+      --bg: #fff9f4;
+      --card: #ffffff;
+      --accent: #ff6b6b;
+      --muted: #555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: var(--bg); color: #333; }
+    header { background: var(--accent); color: white; padding: 20px; text-align: center; }
+    nav { display: flex; justify-content: center; flex-wrap: wrap; background: #ffd6d6; }
+    nav a { padding: 14px 20px; color: #333; text-decoration: none; font-weight: bold; cursor: pointer; }
+    nav a:hover { background: var(--accent); color: white; }
+    section { display: none; max-width: 1100px; margin: 30px auto; padding: 20px; background: var(--card); border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); animation: fadeIn 0.4s ease; }
+    section.active { display: block; }
+    h1, h2 { color: var(--accent); margin-bottom: 10px; }
+    ul { margin: 15px 0; padding-left: 20px; }
+    ul li { margin: 8px 0; }
+    footer { text-align: center; background: #ffd6d6; padding: 15px; margin-top: 40px; }
+    form input, form textarea { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; }
+    form button { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+    form button:hover { background: #ff4c4c; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; }
+    .card:hover { transform: translateY(-5px); }
+    .gallery img { width: 100%; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    @keyframes fadeIn { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 style="color:white;">Celebrations Event Management</h1>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('services')">Services</a>
+  <a onclick="showPage('packages')">Packages</a>
+  <a onclick="showPage('gallery')">Gallery</a>
+  <a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div style="background:url('https://source.unsplash.com/1200x500/?party,celebration') no-repeat center/cover; padding:100px 20px; color:white; text-align:center; border-radius:12px;">
+    <h2 style="font-size:2.5em; margin-bottom:10px;">Celebrate Every Moment 🎉</h2>
+    <p style="font-size:1.2em;">From birthdays to anniversaries, we make every celebration unforgettable with style and joy.</p>
+    <button onclick="showPage('contact')" style="margin-top:20px;background:#ff6b6b;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:1em;cursor:pointer;">Plan Your Celebration</button>
+  </div>
+
+  <h2 style="margin-top:30px;">Why Choose Us?</h2>
+  <ul>
+    <li>🎂 Unique birthday party themes for all ages</li>
+    <li>💞 Elegant anniversary celebrations</li>
+    <li>🎶 Live entertainment and DJs</li>
+    <li>🍽️ Delicious catering menus for every taste</li>
+    <li>🎊 Decorations that match your imagination</li>
+  </ul>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Our Celebration Services</h2>
+  <div class="grid">
+    <div class="card"><h3>🎂 Birthday Parties</h3><p>Creative birthday themes, cakes, and fun activities.</p></div>
+    <div class="card"><h3>💍 Anniversaries</h3><p>Romantic anniversary setups with décor and music.</p></div>
+    <div class="card"><h3>🎉 Festival Gatherings</h3><p>Celebrate Diwali, Christmas, Holi and more in grand style.</p></div>
+    <div class="card"><h3>🍾 Private Parties</h3><p>Luxurious arrangements for house parties & reunions.</p></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <h2>Celebration Packages</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🥳 Basic Package</h3>
+      <p>Simple décor, cake, and catering for 30 guests.</p>
+      <p style="font-weight:bold;">₹25,000</p>
+    </div>
+    <div class="card">
+      <h3>🎊 Premium Package</h3>
+      <p>Themed décor, entertainment, photography, catering for 100 guests.</p>
+      <p style="font-weight:bold;">₹70,000</p>
+    </div>
+    <div class="card">
+      <h3>🎇 Deluxe Package</h3>
+      <p>Luxury décor, live music, full catering, professional photos & video for 200+ guests.</p>
+      <p style="font-weight:bold;">₹1,50,000</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Celebration Gallery</h2>
+  <div class="grid gallery">
+    <img src="birthday.webp" alt="Birthday" height="170px">
+    <p style="color: black;">BIRTHDAY</p>
+    <img src="anniversary.avif" alt="Anniversary" height="170px">
+    <P style="color: black;">ANNIVERSARY</P>
+    <img src="festival.avif" alt="Festival" height="170px">
+    <P style="color: black;">FESTIVAL</P> 
+    <img src="friends.jpg" alt="Friends Party"height="170px">
+    <P style="color: black;">FRIENDS PARTY</P>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Get in Touch</h2>
+  <form id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 Celebrations Event Management. All Rights Reserved.
+</footer>
+
+<script>
+  // Page switching
+  function showPage(pageId) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('🎉 Thank you for reaching out! We’ll make your celebration memorable.');
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>

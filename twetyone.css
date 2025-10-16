@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+        background-color:black;
+      }
+      div{
+        background-image:url(meesho.jpg);
+        height: 400px;
+        background-size:cover;
+        background-repeat: no-repeat;
+      }
+      h1{
+        color: red;
+      }
+      p{
+        color: blue;
+      }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 style="color: blue;">Ramaiah skill academy</h1>
+        <p style="color: aqua;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit nostrum totam nesciunt, maxime temporibus suscipit, quibusdam inventore hic est sint laborum, sed impedit praesentium ea odit itaque fugiat commodi possimus?</p>
+    </div>
+</body>
+</html>

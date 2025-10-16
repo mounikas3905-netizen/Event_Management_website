@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Management</title>
+  <style>
+    :root {
+      --bg: #f0f8ff;
+      --card: #ffffff;
+      --accent: #ff6b6b;
+      --muted: #555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      color: #333;
+    }
+
+    header {
+      background-color: var(--accent);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #ffb3b3;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    section {
+      display: none;
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      animation: fadeIn 0.4s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h1, h2 {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      background: #ffb3b3;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    form button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #ff4c4c;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Event Management</h1>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('events')">Events</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('blogs')">Blogs</a>
+  <a onclick="showPage('gallery')">Gallery</a>
+  <a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2>Welcome</h2>
+  <p id="welcomeMsg">Loading...</p>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2>Upcoming Events</h2>
+  <ul>
+    <li>Corporate Meet - 20th Oct 2025</li>
+    <li>Wedding Ceremony - 1st Nov 2025</li>
+    <li>Birthday Party - 15th Nov 2025</li>
+  </ul>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Our Team</h2>
+  <p>We are a passionate event management company specializing in weddings, corporate functions, and social gatherings. We create unforgettable experiences.</p>
+</section>
+
+<!-- BLOGS -->
+<section id="blogs">
+  <h2>Latest Blog Posts</h2>
+  <p>✨ How to plan a perfect wedding<br>
+     ✨ Top 5 corporate event trends<br>
+     ✨ Tips for budgeting your birthday party</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Event Gallery</h2>
+  <p>Images of our past events will be showcased here.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Get in Touch</h2>
+  <form id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 Event Management. All Rights Reserved.
+</footer>
+
+<script>
+  // Page switching
+  function showPage(pageId) {
+    document.querySelectorAll('section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+  }
+
+  // Welcome text
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('welcomeMsg').textContent =
+      "Welcome to Our Event Management Site!";
+  });
+
+  // Contact form submit
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for contacting us!');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
